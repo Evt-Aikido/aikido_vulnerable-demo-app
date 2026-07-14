@@ -46,16 +46,26 @@ namespace Infra.Deployment
                 var process = new Process();
                 process.StartInfo.FileName = bootstrapperInfo.AssemblyPath;
 
-                process.StartInfo.Arguments = string.Format(
-                    " /i /q=1 /INSTANCE=\"{0}\" /DATABASE_SERVER=\"{1}\" /CONFIG_SERVER=\"{1}\" /CONFIG_SERVER_LOGIN=\"{2}\" /CONFIG_SERVER_PASSWORD=\"{3}\" /DATABASE_ADMIN_USERNAME=\"{2}\" /DATABASE_ADMIN_PASSWORD=\"{3}\" /APPVERSION=\"{4}\"",
-                    platformName,
-                    MigrateRequest.DestServerName,
-                    MigrateRequest.DestServerSysAdminUsername,
-                    MigrateRequest.DestServerSysAdminPassword,
-                    destEnvVersion
-                );
+                process.StartInfo.ArgumentList.Add("/i");
+                process.StartInfo.ArgumentList.Add("/q=1");
+                process.StartInfo.ArgumentList.Add("/INSTANCE");
+                process.StartInfo.ArgumentList.Add(platformName);
+                process.StartInfo.ArgumentList.Add("/DATABASE_SERVER");
+                process.StartInfo.ArgumentList.Add(MigrateRequest.DestServerName);
+                process.StartInfo.ArgumentList.Add("/CONFIG_SERVER");
+                process.StartInfo.ArgumentList.Add(MigrateRequest.DestServerName);
+                process.StartInfo.ArgumentList.Add("/CONFIG_SERVER_LOGIN");
+                process.StartInfo.ArgumentList.Add(MigrateRequest.DestServerSysAdminUsername);
+                process.StartInfo.ArgumentList.Add("/CONFIG_SERVER_PASSWORD");
+                process.StartInfo.ArgumentList.Add(MigrateRequest.DestServerSysAdminPassword);
+                process.StartInfo.ArgumentList.Add("/DATABASE_ADMIN_USERNAME");
+                process.StartInfo.ArgumentList.Add(MigrateRequest.DestServerSysAdminUsername);
+                process.StartInfo.ArgumentList.Add("/DATABASE_ADMIN_PASSWORD");
+                process.StartInfo.ArgumentList.Add(MigrateRequest.DestServerSysAdminPassword);
+                process.StartInfo.ArgumentList.Add("/APPVERSION");
+                process.StartInfo.ArgumentList.Add(destEnvVersion);
 
-                result += $"Installer args are: {process.StartInfo.Arguments}";
+                result += $"Installer args are: {string.Join(" ", process.StartInfo.ArgumentList)}";
 
                 process.StartInfo.UseShellExecute = false;
                 process.StartInfo.RedirectStandardOutput = true;
